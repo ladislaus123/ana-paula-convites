@@ -5,7 +5,7 @@ import { eventConfig } from "../config";
 import { normalizeName, toE164 } from "./matching";
 
 const NOT_FOUND_MESSAGE =
-  "Não encontramos essa combinação na lista. Confira seu nome e telefone.";
+  "Desculpe, não encontramos seu nome na lista. Por favor, procure o assessor da sua região.";
 
 const MESSAGES = {
   accepted: "Presença confirmada!",

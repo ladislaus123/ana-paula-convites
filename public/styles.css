@@ -34,8 +34,20 @@ body {
   line-height: 1.5;
   display: flex;
   justify-content: center;
+  /* dvh tracks the real visible area as the mobile address bar shows/hides;
+     vh is the fallback for browsers without dvh. */
   min-height: 100vh;
-  padding: 24px 16px;
+  min-height: 100dvh;
+  /* Respect the notch and home indicator on modern phones. */
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--info-bg);
+  color: var(--ink);
 }
 
 .card {
@@ -54,9 +66,10 @@ body {
 }
 
 .event__title {
-  font-size: 1.6rem;
+  font-size: clamp(1.35rem, 5.5vw, 1.7rem);
   line-height: 1.25;
   margin: 0 0 8px;
+  text-wrap: balance;
 }
 
 .event__subtitle {
@@ -117,7 +130,14 @@ body {
   border-radius: 10px;
   background: #fbfafd;
   color: var(--ink);
+  caret-color: var(--brand);
+  width: 100%;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
 }
 
 .field input:focus {
@@ -138,11 +158,15 @@ body {
 .btn {
   font-size: 1rem;
   font-weight: 600;
+  /* Comfortable thumb target, always ≥48px tall. */
+  min-height: 48px;
   padding: 14px 16px;
   border-radius: 10px;
   border: 1.5px solid transparent;
   cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  /* Removes the 300ms touch delay and double-tap zoom on the controls. */
+  touch-action: manipulation;
+  transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
 }
 
 .btn:disabled {
@@ -150,12 +174,17 @@ body {
   cursor: progress;
 }
 
+/* Press feedback that works on touch (where hover is unavailable). */
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
 .btn--primary {
   background: var(--brand);
   color: #fff;
 }
 
-.btn--primary:hover:not(:disabled) {
+.btn--primary:active:not(:disabled) {
   background: var(--brand-dark);
 }
 
@@ -165,8 +194,19 @@ body {
   border-color: var(--line);
 }
 
-.btn--secondary:hover:not(:disabled) {
+.btn--secondary:active:not(:disabled) {
   background: var(--info-bg);
+}
+
+/* Hover styling only where a real hover exists, so tapped buttons on touch
+   devices don't keep a stuck hover background. */
+@media (hover: hover) {
+  .btn--primary:hover:not(:disabled) {
+    background: var(--brand-dark);
+  }
+  .btn--secondary:hover:not(:disabled) {
+    background: var(--info-bg);
+  }
 }
 
 .result {
@@ -189,4 +229,30 @@ body {
 .result--error {
   background: var(--err-bg);
   color: var(--err-ink);
+}
+
+/* Keyboard focus ring for the buttons (distinct from the mouse/touch press). */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(214, 65, 127, 0.35);
+}
+
+/* Give the card and controls a little more room to breathe on narrow phones. */
+@media (max-width: 360px) {
+  .card {
+    padding: 22px 18px 26px;
+  }
+  .event__row dt {
+    flex-basis: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
 }
