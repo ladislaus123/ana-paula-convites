@@ -7,10 +7,10 @@
  * number); it must be a valid ISO 3166-1 alpha-2 country code.
  */
 export const eventConfig = {
-  title: "Casamento de Ana & Bruno",
-  date: "Sábado, 14 de março de 2026",
-  time: "19h00",
-  location: "Espaço Villa Jardim — Rua das Acácias, 1200, São Paulo",
+  title: "Confraternização da Ana Paula Lima",
+  date: "13/12/2026",
+  time: "12:00",
+  location: "Camboriú",
   // Country assumed when a phone number is typed without a country code.
   defaultCountry: "BR" as const,
 };

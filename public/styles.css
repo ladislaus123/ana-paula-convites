@@ -1,19 +1,19 @@
 :root {
-  --bg: #f4f1f8;
+  --bg: #fdf2f7;
   --card: #ffffff;
-  --ink: #241b33;
-  --muted: #6b6276;
-  --brand: #5b3a8c;
-  --brand-dark: #472d6e;
+  --ink: #3a1d2c;
+  --muted: #76475c;
+  --brand: #d6417f;
+  --brand-dark: #b42f68;
   --ok-bg: #e7f6ec;
   --ok-ink: #1d6b38;
-  --info-bg: #eef0f6;
-  --info-ink: #3a3f52;
+  --info-bg: #fbeaf1;
+  --info-ink: #6e3b52;
   --err-bg: #fdecec;
   --err-ink: #a52222;
-  --line: #e6e1ee;
+  --line: #f1dbe6;
   --radius: 16px;
-  --shadow: 0 10px 30px rgba(50, 30, 80, 0.12);
+  --shadow: 0 10px 30px rgba(140, 40, 90, 0.12);
 }
 
 * {
@@ -53,18 +53,15 @@ body {
   margin-bottom: 24px;
 }
 
-.event__kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.72rem;
-  color: var(--brand);
-  font-weight: 600;
-  margin: 0 0 6px;
-}
-
 .event__title {
   font-size: 1.6rem;
   line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.event__subtitle {
+  font-size: 0.95rem;
+  color: var(--muted);
   margin: 0 0 20px;
 }
 
@@ -126,7 +123,7 @@ body {
 .field input:focus {
   outline: none;
   border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(91, 58, 140, 0.15);
+  box-shadow: 0 0 0 3px rgba(214, 65, 127, 0.18);
 }
 
 .field input.invalid {
@@ -164,7 +161,7 @@ body {
 
 .btn--secondary {
   background: transparent;
-  color: var(--brand);
+  color: var(--brand-dark);
   border-color: var(--line);
 }
 
