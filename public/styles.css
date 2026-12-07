@@ -1,19 +1,19 @@
 :root {
-  --bg: #fdf2f7;
-  --card: #ffffff;
-  --ink: #3a1d2c;
-  --muted: #76475c;
-  --brand: #d6417f;
-  --brand-dark: #b42f68;
-  --ok-bg: #e7f6ec;
+  --paper: #faf7f8;
+  --ink: #1f181c;
+  --muted: #6e636a;
+  --accent: #c4356f;
+  --accent-dark: #a62b5d;
+  --field: #f1ebee;
+  --field-focus: #ffffff;
+  --line: #ece4e8;
   --ok-ink: #1d6b38;
-  --info-bg: #fbeaf1;
+  --ok-bg: #eaf5ee;
   --info-ink: #6e3b52;
-  --err-bg: #fdecec;
+  --info-bg: #f7eaf0;
   --err-ink: #a52222;
-  --line: #f1dbe6;
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(140, 40, 90, 0.12);
+  --err-bg: #fbeaea;
+  --ring: rgba(196, 53, 111, 0.22);
 }
 
 * {
@@ -27,22 +27,21 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-  background: var(--bg);
+  font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  background: var(--paper);
   color: var(--ink);
   line-height: 1.5;
-  display: flex;
-  justify-content: center;
-  /* dvh tracks the real visible area as the mobile address bar shows/hides;
-     vh is the fallback for browsers without dvh. */
-  min-height: 100vh;
-  min-height: 100dvh;
-  /* Respect the notch and home indicator on modern phones. */
-  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(40px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
 }
 
 ::selection {
@@ -50,169 +49,197 @@ body {
   color: var(--ink);
 }
 
-.card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+/* The page itself is the surface — no boxed card. */
+.sheet {
   width: 100%;
-  max-width: 460px;
-  padding: 28px 24px 32px;
+  max-width: 400px;
   align-self: center;
+  animation: settle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Event header ---- */
 .event {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 }
 
 .event__title {
-  font-size: clamp(1.35rem, 5.5vw, 1.7rem);
-  line-height: 1.25;
-  margin: 0 0 8px;
+  font-family: "Cormorant", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 11vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  margin: 0 0 14px;
   text-wrap: balance;
 }
 
 .event__subtitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--muted);
-  margin: 0 0 20px;
+  margin: 0 auto;
+  max-width: 30ch;
 }
 
-.event__details {
-  margin: 0;
-  display: grid;
-  gap: 10px;
-  text-align: left;
-  background: var(--info-bg);
-  border-radius: 12px;
-  padding: 16px;
+/* ---- Details: a quiet ruled itinerary, no tinted box ---- */
+.meta {
+  margin: 30px 0 0;
+  border-top: 1px solid var(--line);
 }
 
-.event__row {
+.meta__row {
   display: flex;
-  gap: 12px;
+  justify-content: space-between;
   align-items: baseline;
+  gap: 16px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
 }
 
-.event__row dt {
-  flex: 0 0 64px;
+.meta__row dt {
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  letter-spacing: 0.1em;
   font-weight: 600;
+  color: var(--muted);
 }
 
-.event__row dd {
+.meta__row dd {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  text-align: right;
+  color: var(--ink);
 }
 
+/* ---- Form ---- */
 .form {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 .field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .field label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.005em;
 }
 
 .field input {
-  font-size: 1rem;
-  padding: 12px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: #fbfafd;
-  color: var(--ink);
-  caret-color: var(--brand);
   width: 100%;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font: inherit;
+  font-size: 1rem;
+  padding: 15px 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  caret-color: var(--accent);
+  transition: background 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .field input::placeholder {
   color: var(--muted);
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .field input:focus {
   outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgba(214, 65, 127, 0.18);
+  background: var(--field-focus);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--ring);
 }
 
 .field input.invalid {
   border-color: var(--err-ink);
+  box-shadow: 0 0 0 4px rgba(165, 34, 34, 0.14);
 }
 
+/* ---- Actions ---- */
 .actions {
   display: grid;
-  gap: 10px;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .btn {
-  font-size: 1rem;
+  font: inherit;
   font-weight: 600;
-  /* Comfortable thumb target, always ≥48px tall. */
-  min-height: 48px;
-  padding: 14px 16px;
-  border-radius: 10px;
+  letter-spacing: 0.01em;
+  min-height: 52px;
+  padding: 15px 18px;
   border: 1.5px solid transparent;
+  border-radius: 12px;
   cursor: pointer;
-  /* Removes the 300ms touch delay and double-tap zoom on the controls. */
   touch-action: manipulation;
-  transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+  transition: background 0.18s ease, transform 0.08s ease, color 0.18s ease,
+    opacity 0.18s ease;
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: progress;
 }
 
-/* Press feedback that works on touch (where hover is unavailable). */
 .btn:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
 }
 
 .btn--primary {
-  background: var(--brand);
+  background: var(--accent);
   color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(196, 53, 111, 0.55);
 }
 
 .btn--primary:active:not(:disabled) {
-  background: var(--brand-dark);
+  background: var(--accent-dark);
 }
 
-.btn--secondary {
+/* Quiet decline: a text action, not a competing button. */
+.btn--ghost {
   background: transparent;
-  color: var(--brand-dark);
-  border-color: var(--line);
+  color: var(--muted);
+  box-shadow: none;
 }
 
-.btn--secondary:active:not(:disabled) {
-  background: var(--info-bg);
+.btn--ghost:active:not(:disabled) {
+  color: var(--accent-dark);
 }
 
-/* Hover styling only where a real hover exists, so tapped buttons on touch
-   devices don't keep a stuck hover background. */
 @media (hover: hover) {
   .btn--primary:hover:not(:disabled) {
-    background: var(--brand-dark);
+    background: var(--accent-dark);
   }
-  .btn--secondary:hover:not(:disabled) {
-    background: var(--info-bg);
+  .btn--ghost:hover:not(:disabled) {
+    color: var(--ink);
   }
 }
 
+/* ---- Result ---- */
 .result {
   font-size: 0.95rem;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
   text-align: center;
 }
 
@@ -231,26 +258,12 @@ body {
   color: var(--err-ink);
 }
 
-/* Keyboard focus ring for the buttons (distinct from the mouse/touch press). */
-.btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(214, 65, 127, 0.35);
-}
-
-/* Give the card and controls a little more room to breathe on narrow phones. */
-@media (max-width: 360px) {
-  .card {
-    padding: 22px 18px 26px;
-  }
-  .event__row dt {
-    flex-basis: 56px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
   * {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
   .btn:active:not(:disabled) {
     transform: none;
