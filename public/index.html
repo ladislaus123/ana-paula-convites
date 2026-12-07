@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5b3a8c" />
+    <title>Confirmação de Presença</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="event">
+        <p class="event__kicker">Você está convidado(a)</p>
+        <h1 class="event__title" id="event-title">Carregando…</h1>
+        <dl class="event__details">
+          <div class="event__row">
+            <dt>Data</dt>
+            <dd id="event-date">—</dd>
+          </div>
+          <div class="event__row">
+            <dt>Horário</dt>
+            <dd id="event-time">—</dd>
+          </div>
+          <div class="event__row">
+            <dt>Local</dt>
+            <dd id="event-location">—</dd>
+          </div>
+        </dl>
+      </header>
+
+      <form id="rsvp-form" class="form" novalidate>
+        <div class="field">
+          <label for="name">Nome completo</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefone com DDD</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="(11) 98765-4321"
+            required
+          />
+        </div>
+
+        <div
+          id="result"
+          class="result"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary" data-status="accepted">
+            Confirmar presença
+          </button>
+          <button type="submit" class="btn btn--secondary" data-status="denied">
+            Não vou participar
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

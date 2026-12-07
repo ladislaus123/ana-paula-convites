@@ -1,0 +1,28 @@
+{
+  "name": "rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple single-event RSVP website",
+  "type": "commonjs",
+  "scripts": {
+    "build:server": "tsc -p tsconfig.json",
+    "build:client": "esbuild src/client/main.ts --bundle --minify --outfile=public/app.js --target=es2019",
+    "build": "npm run build:server && npm run build:client",
+    "db:init": "node dist/scripts/initDb.js",
+    "db:seed": "node dist/scripts/seed.js",
+    "start": "node dist/server/index.js",
+    "dev": "npm run build && npm run db:init && npm run db:seed && npm start"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "libphonenumber-js": "^1.11.19"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}
